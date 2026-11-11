@@ -1,0 +1,152 @@
+{
+  "chapter": 39,
+  "title": "MCP Service Release Manager",
+  "concept": "MCP Production Deployment and Release Engineering",
+  "domain": "Retail Banking IT",
+  "policy": "Use immutable artifacts, progressive delivery, policy gates, rollback and change audit.",
+  "entities": [
+    "Artifact",
+    "release",
+    "environment",
+    "approval",
+    "deployment event"
+  ],
+  "capabilities": [
+    {
+      "name": "release_request",
+      "description": "Release request",
+      "server": "primary"
+    },
+    {
+      "name": "environment_promotion",
+      "description": "environment promotion",
+      "server": "primary"
+    },
+    {
+      "name": "compatibility_gate",
+      "description": "compatibility gate",
+      "server": "primary"
+    },
+    {
+      "name": "rollback_initiation",
+      "description": "rollback initiation",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "release-review",
+  "records": [
+    {
+      "id": "aa7f95f3-2740-42cf-80be-4af80dbf2ab2",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Artifact / synthetic alpha",
+      "kind": "Artifact",
+      "data": {
+        "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rollback_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compatibility_passed": true,
+        "artifact_verified": true
+      }
+    },
+    {
+      "id": "45c93523-c183-40ca-8558-0cdb4a75a377",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Artifact / synthetic beta",
+      "kind": "Artifact",
+      "data": {
+        "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rollback_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compatibility_passed": true,
+        "artifact_verified": true
+      }
+    },
+    {
+      "id": "02c4a195-61e7-4687-942f-6b2146015080",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Artifact / synthetic alpha",
+      "kind": "Artifact",
+      "data": {
+        "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rollback_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compatibility_passed": true,
+        "artifact_verified": true
+      }
+    },
+    {
+      "id": "e8b0f6ef-c106-468d-a780-b92f22b5c576",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Artifact / synthetic beta",
+      "kind": "Artifact",
+      "data": {
+        "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rollback_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compatibility_passed": true,
+        "artifact_verified": true
+      }
+    }
+  ],
+  "example_parameters": {
+    "wave_percent": 10
+  },
+  "denied_parameters": {
+    "wave_percent": 75
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "wave_percent": {
+        "type": "integer",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "artifact_digest": {
+        "type": "string"
+      },
+      "rollback_digest": {
+        "type": "string"
+      },
+      "compatibility_passed": {
+        "type": "boolean"
+      },
+      "artifact_verified": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "artifact_digest",
+      "rollback_digest",
+      "compatibility_passed",
+      "artifact_verified"
+    ]
+  },
+  "ui_port": 5212,
+  "api_port": 8039,
+  "accent": "#745381",
+  "personas": [
+    "Release manager",
+    "service owner",
+    "change approver"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

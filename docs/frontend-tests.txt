@@ -1,0 +1,15 @@
+
+> mcp-ch39-mcp-service-release-manager@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-4lZIQG
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 106ms
+ ✓ src/learning.test.tsx (10 tests) 261ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:36:16
+   Duration  1.10s (environment 32%, transform 27%, tests 21%, setup 12%, import 9%, worker 1%)
+
