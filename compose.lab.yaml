@@ -1,0 +1,41 @@
+name: mcp-ch39-delivery-lab
+services:
+  blue:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.lab
+      args: {LAB_RELEASE: v1}
+    image: mcp-ch39-delivery:v1
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  green:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.lab
+      args: {LAB_RELEASE: broken-canary}
+    image: mcp-ch39-delivery:broken-canary
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  gateway:
+    image: mcp-ch39-companion-frontend:local
+    volumes: ["./delivery/${DELIVERY_ROUTE:-blue.conf}:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:5399:80"]
+    depends_on:
+      blue: {condition: service_healthy}
+      green: {condition: service_healthy}
+  verify:
+    image: mcp-ch39-delivery:v1
+    user: "0:0"
+    profiles: [verify]
+    volumes: [./docs/delivery-evidence:/evidence]
+    command: [python, /lab/verify_delivery.py, baseline]
+networks:
+  default:
+    ipam:
+      config: [{subnet: "10.251.139.0/24"}]

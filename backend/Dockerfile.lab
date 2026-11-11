@@ -1,0 +1,7 @@
+ARG BACKEND_IMAGE=mcp-ch39-companion-backend:local
+FROM ${BACKEND_IMAGE}
+WORKDIR /lab
+COPY domain.py profile.json delivery_lab.py verify_delivery.py test_delivery_lab.py ./
+ARG LAB_RELEASE=v1
+ENV LAB_RELEASE=${LAB_RELEASE} PYTHONPATH=/lab:/app
+CMD ["uvicorn", "delivery_lab:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]

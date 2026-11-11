@@ -1,0 +1,13 @@
+{
+  "phase": "canary",
+  "checked_at": "2026-11-11T13:32:56.736971+00:00",
+  "requests": 64,
+  "concurrency": 8,
+  "errors": 10,
+  "instances": [
+    "6c9c63d3b911",
+    "cbe43740560d"
+  ],
+  "p95_ms": 11.56,
+  "scope": "Local synthetic release-policy HTTP workload; not production capacity or database failover."
+}

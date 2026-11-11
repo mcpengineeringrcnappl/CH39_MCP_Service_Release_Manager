@@ -1,0 +1,13 @@
+{
+  "phase": "rollback",
+  "checked_at": "2026-11-11T13:33:00.622985+00:00",
+  "requests": 64,
+  "concurrency": 8,
+  "errors": 0,
+  "instances": [
+    "6c9c63d3b911",
+    "cbe43740560d"
+  ],
+  "p95_ms": 20.61,
+  "scope": "Local synthetic release-policy HTTP workload; not production capacity or database failover."
+}
